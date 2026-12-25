@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neuronal recovery · Figure explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112f44;background:#eff4f4;font:16px/1.5 system-ui}main{max-width:1010px;margin:auto;padding:4vw 3vw}header{background:#102e42;color:#fff;padding:30px;border-radius:18px 18px 0 0}small{font-size:12px;letter-spacing:.11em;font-weight:700;color:#7bdfc8}h1{font:normal clamp(27px,4vw,39px) Georgia;margin:12px 0}h2{font-size:22px;margin:0}p{margin:7px 0 16px}header p{color:#cddfe6;margin:0}section{background:white;padding:26px;border-radius:0 0 18px 18px}nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}button{border:1px solid #cbdcdd;background:white;color:#143449;padding:9px 14px;border-radius:9px;cursor:pointer;font:inherit;font-size:14px}button[aria-pressed=true]{background:#006f64;color:white}article{display:grid;grid-template-columns:155px 1fr 85px;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #e3eded;font-size:14px}i{background:#e5efef;border-radius:5px;height:15px;display:block}b{display:block;height:100%;background:#067a70;border-radius:5px}article:nth-child(2) b{background:#b45937}strong{text-align:right;font-variant-numeric:tabular-nums}aside{background:#eff6f6;margin-top:24px;padding:18px;border-radius:12px}input{vertical-align:middle;accent-color:#00796b}footer{font-size:14px;color:#496574;padding:16px 0}a{color:#006f64}#meta,#caption{color:#476373;font-size:14px}#sensitivity{margin-bottom:0}@media(max-width:600px){article{grid-template-columns:104px 1fr 58px;gap:6px;font-size:13px}section,header{padding:16px}}
+</style>
+<main><header><small>STUDY DATA &nbsp; / &nbsp; SINGH ET AL. &nbsp; / &nbsp; iSCIENCE 2026</small><h1>Astrocytic mitochondria and neuronal recovery</h1><p>Explore approximate group means from six published panels.</p></header><section>
+<nav id="tabs" aria-label="Figure panels"></nav><h2 id="title"></h2><p id="meta"></p><div id="bars"></div><p id="caption"></p>
+<aside><label for="shift">Mark reading tolerance &nbsp; <input id="shift" type="range" min="0" max="3" value="1"> <output id="tol"></output></label><p id="sensitivity" aria-live="polite"></p></aside>
+<p id="note"></p>For lesioned groups, labels show the added condition. Mito denotes astrocyte-derived mitochondria. The mdivi-1 label refers to astrocyte pretreatment. md-ACM denotes mitochondria-depleted astrocyte-conditioned medium.</section>
+<footer>Jitendra Singh, Virendra Tiwari, Alka Sharma &amp; Shubha Shukla · <a href="https://doi.org/10.1016/j.isci.2026.118138">Original article</a> · Adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Digitized values are approximate. No individual records are included.</footer></main>
+<script>
+const studies=__PANELS__;
+const el=id=>document.getElementById(id);
+let current=5;
+function render(i){
+ current=i;
+ const d=studies[i],cell=i<2, e=+el('shift').value*d.rows[0].per_pixel;
+ const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:d.maximum<=50?1:0});
+ el('tabs').innerHTML=studies.map((v,j)=>'<button aria-pressed="'+(i===j)+'" onclick="render('+j+')">Fig. '+v.panel+'</button>').join('');
+ el('title').textContent=d.title;
+ el('meta').textContent=(cell?'Primary neurons · 3 independent experiments':'Rat model · 8 animals per group')+' · '+d.unit;
+ el('bars').innerHTML=d.rows.map(r=>'<article><span>'+r.label+'</span><i><b style="width:'+100*r.estimate/d.maximum+'%"></b></i><strong>≈ '+fmt(r.estimate)+'</strong></article>').join('');
+ el('caption').textContent='Scale from 0 to '+fmt(d.maximum)+' '+d.unit+'. '+d.note;
+ el('tol').textContent='±'+el('shift').value+' px';
+ let [c,l,t]=d.rows.map(x=>x.estimate);
+ let text='Each plotted mean can shift by about '+(+e.toPrecision(2))+' '+(i===0?'percentage points':d.unit)+'. ';
+ if(!cell){
+ const ratios=[];
+ for(let a of [-e,e])for(let b of [-e,e])for(let f of [-e,e])ratios.push(100*(t+a-l-b)/(c+f-l-b));
+ text+='The Mito mean spans '+(100*(t-l)/(c-l)).toFixed(1)+'% of the lesion-to-control gap. Moving the three marks independently gives '+Math.min(...ratios).toFixed(1)+'–'+Math.max(...ratios).toFixed(1)+'%. ';
+ }
+ el('sensitivity').textContent=text+'This check concerns plot reading only. It does not measure sampling uncertainty.';
+ el('note').textContent=cell?'Compare each mitochondrial add-back with its matching background condition.':'The gap calculation uses only control, lesion and lesion plus Mito. It does not measure the percentage of animals that recovered.';
+}
+el('shift').oninput=()=>render(current);render(current)
+</script></html>
