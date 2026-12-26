@@ -59,4 +59,4 @@ The findings concern experimental models. There are no individual measurements h
 
 Jitendra Singh, Virendra Tiwari, Alka Sharma and Shubha Shukla. [Astrocytic mitochondria restore neuronal bioenergetics and function in Parkinson disease models](https://doi.org/10.1016/j.isci.2026.118138). *iScience* 29, 118138 (2026).
 
-Source article © 2026 The Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptations include digitized means, new calculations and visualizations. The portfolio code and dashboard were developed separately from the original publication.
+Source article © 2026 The Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptations include digitized means, new calculations and visualizations. The code and dashboard are separate analyses of the published figures.
